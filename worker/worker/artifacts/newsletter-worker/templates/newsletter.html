@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @media only screen and (max-width: 600px) {
+      .container { width: 100% !important; border-radius: 0 !important; }
+      .btn-pair td { display: block !important; width: 100% !important; padding: 4px 0 !important; }
+      .thumb { width: 56px !important; height: 56px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f4f6;font-family:Arial,sans-serif;">
+<div style="background-color:#f3f4f6;padding:24px 0;">
+<table align="center" width="560" cellpadding="0" cellspacing="0" border="0" class="container"
+       style="max-width:560px;width:100%;background-color:#ffffff;margin:auto;border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.08);">
+
+  <!-- HEADER -->
+  <tr>
+    <td style="background-color:#1a1a2e;padding:20px 24px 24px 24px;">
+
+      <!-- Company + Location -->
+      <p style="margin:0 0 16px 0;font-size:11px;font-weight:700;color:rgba(255,255,255,0.45);letter-spacing:1.8px;text-transform:uppercase;">
+        {{ logo_text }}{% if location %} &middot; {{ location }}{% endif %}
+      </p>
+
+      <!-- Profile row -->
+      <table cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tr>
+          <td width="104" valign="top" style="padding-right:16px;">
+            {% if headshot_url %}
+            <img src="{{ headshot_url }}" alt="{{ contact_name or logo_text }}" width="88" height="88"
+                 style="width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;border:3px solid rgba(255,255,255,0.25);" />
+            {% elif logo_url %}
+            <img src="{{ logo_url }}" alt="{{ logo_text }}" width="88" height="88"
+                 style="width:88px;height:88px;border-radius:50%;object-fit:contain;display:block;background:#ffffff;padding:6px;box-sizing:border-box;" />
+            {% else %}
+            <div style="width:88px;height:88px;border-radius:50%;background-color:{{ brand_color }};text-align:center;line-height:88px;font-size:32px;font-weight:800;color:#ffffff;">
+              {{ (contact_name or logo_text)[0].upper() }}
+            </div>
+            {% endif %}
+          </td>
+          <td valign="middle">
+            <h1 style="margin:0 0 4px 0;font-size:22px;font-weight:800;color:#ffffff;line-height:1.2;">
+              {{ contact_name or logo_text }}
+            </h1>
+            {% if contact_name and logo_text != contact_name %}
+            <p style="margin:0 0 10px 0;font-size:13px;color:rgba(255,255,255,0.55);">{{ logo_text }}</p>
+            {% else %}
+            <p style="margin:0 0 10px 0;font-size:13px;color:rgba(255,255,255,0.55);">Weekly Industry Brief</p>
+            {% endif %}
+            {% if website_url and website_url != '#' %}
+            <a href="{{ website_url }}"
+               style="display:inline-block;background:rgba(255,255,255,0.12);color:#ffffff;font-size:11px;font-weight:700;text-decoration:none;padding:5px 14px;border-radius:20px;border:1px solid rgba(255,255,255,0.25);">
+              Visit Our Website &rarr;
+            </a>
+            {% endif %}
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- ARTICLES SECTION -->
+  <tr>
+    <td style="padding:24px 24px 8px 24px;">
+      <p style="margin:0 0 16px 0;font-size:11px;font-weight:700;color:#9ca3af;letter-spacing:1.8px;text-transform:uppercase;">
+        This Week in {% if industry %}{{ industry }}{% else %}Business{% endif %}
+      </p>
+
+      {% for article in articles %}
+      <table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom:{% if not loop.last %}16px{% else %}0{% endif %};">
+        <tr>
+          <!-- Thumbnail -->
+          <td width="64" valign="top" style="padding-right:14px;">
+            {% if article.Image %}
+            <a href="{{ article.URL }}" style="text-decoration:none;display:block;">
+              <img src="{{ article.Image }}" alt="{{ article.Title }}" width="64" class="thumb"
+                   style="width:64px;height:64px;object-fit:cover;border-radius:8px;display:block;border:0;" />
+            </a>
+            {% else %}
+            <div style="width:64px;height:64px;background-color:#f3f4f6;border-radius:8px;"></div>
+            {% endif %}
+          </td>
+          <!-- Text -->
+          <td valign="top">
+            <a href="{{ article.URL }}" style="text-decoration:none;">
+              <p style="margin:0 0 4px 0;font-size:14px;font-weight:700;color:#111827;line-height:1.4;">{{ article.Title }}</p>
+            </a>
+            <p style="margin:0 0 6px 0;font-size:13px;color:#6b7280;line-height:1.5;">{{ article.Hook }}</p>
+            <a href="{{ article.URL }}" style="font-size:12px;font-weight:700;color:{{ brand_color }};text-decoration:none;">Read more &rarr;</a>
+          </td>
+        </tr>
+      </table>
+      {% if not loop.last %}
+      <div style="border-top:1px solid #f3f4f6;margin:16px 0;"></div>
+      {% endif %}
+      {% endfor %}
+    </td>
+  </tr>
+
+  <!-- CTA BAR -->
+  {% if calendly_url or (website_url and website_url != '#') %}
+  <tr>
+    <td style="padding:24px;">
+      <table cellpadding="0" cellspacing="0" border="0" width="100%"
+             style="background-color:#1a1a2e;border-radius:12px;overflow:hidden;">
+        <tr>
+          <td style="padding:28px 24px;text-align:center;">
+            <p style="margin:0 0 6px 0;font-size:17px;font-weight:800;color:#ffffff;">
+              Work with {{ contact_name or logo_text }}
+            </p>
+            <p style="margin:0 0 20px 0;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;max-width:380px;margin-left:auto;margin-right:auto;">
+              {{ intro_text.split('.')[0] }}.
+            </p>
+            {% if calendly_url %}
+            <a href="{{ calendly_url }}"
+               style="display:inline-block;background-color:{{ brand_color }};color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 32px;border-radius:8px;">
+              Book a Free Call &rarr;
+            </a>
+            {% elif website_url and website_url != '#' %}
+            <a href="{{ website_url }}"
+               style="display:inline-block;background-color:{{ brand_color }};color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 32px;border-radius:8px;">
+              See What We Do &rarr;
+            </a>
+            {% endif %}
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  {% endif %}
+
+  <!-- SENDNEWS CONVERSION (prospect samples only) -->
+  {% if is_prospect_sample %}
+  <tr>
+    <td style="background-color:#1a1a2e;padding:24px;text-align:center;">
+      <p style="margin:0 0 4px 0;font-size:11px;font-weight:700;color:rgba(255,255,255,0.35);letter-spacing:1.5px;text-transform:uppercase;">Built for you by</p>
+      <p style="margin:0 0 12px 0;font-size:20px;font-weight:800;color:#ffffff;">Sendnews<span style="color:#3b82f6;">.ai</span></p>
+      <p style="margin:0 0 20px 0;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;max-width:380px;margin-left:auto;margin-right:auto;">
+        Your clients could be receiving a newsletter like this every week — fully automated, zero effort on your end.
+      </p>
+      <a href="https://calendly.com/admin-sendnews/30min"
+         style="display:inline-block;background-color:#2563eb;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:12px 32px;border-radius:8px;">
+        Get This For Your Clients &rarr;
+      </a>
+    </td>
+  </tr>
+  {% endif %}
+
+  <!-- FOOTER -->
+  <tr>
+    <td style="padding:16px 24px;text-align:center;border-top:1px solid #f3f4f6;">
+      <p style="margin:0 0 4px 0;font-size:12px;color:#9ca3af;">
+        {{ contact_name or logo_text }}{% if logo_text and contact_name and logo_text != contact_name %} &middot; {{ logo_text }}{% endif %}{% if location %} &middot; {{ location }}{% endif %}
+      </p>
+      <p style="margin:0;font-size:12px;color:#d1d5db;">
+        <a href="#" style="color:#9ca3af;text-decoration:underline;">Unsubscribe</a>
+        &nbsp;&middot;&nbsp; Sent via <a href="https://sendnews.ai" style="color:#9ca3af;text-decoration:none;font-weight:600;">Sendnews.ai</a>
+      </p>
+    </td>
+  </tr>
+
+</table>
+</div>
+</body>
+</html>

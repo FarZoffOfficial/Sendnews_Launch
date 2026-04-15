@@ -1,0 +1,369 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: Sendnews.ai API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: clients
+    description: Newsletter client management
+  - name: prospects
+    description: Prospect pipeline management
+  - name: runs
+    description: Newsletter run history
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /clients:
+    get:
+      operationId: listClients
+      tags: [clients]
+      summary: List all clients
+      responses:
+        "200":
+          description: List of clients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Client"
+
+  /clients/{id}:
+    get:
+      operationId: getClient
+      tags: [clients]
+      summary: Get a single client
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Client details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Client"
+        "404":
+          description: Not found
+
+  /clients/{id}/run:
+    post:
+      operationId: triggerClientRun
+      tags: [clients]
+      summary: Trigger newsletter pipeline for a client
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Pipeline started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TriggerResponse"
+
+  /prospects:
+    get:
+      operationId: listProspects
+      tags: [prospects]
+      summary: List all prospects
+      responses:
+        "200":
+          description: List of prospects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Prospect"
+
+  /prospects/{id}:
+    get:
+      operationId: getProspect
+      tags: [prospects]
+      summary: Get a single prospect
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Prospect details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Prospect"
+        "404":
+          description: Not found
+
+  /prospects/{id}/generate:
+    post:
+      operationId: generateProspectSample
+      tags: [prospects]
+      summary: Generate a sample newsletter for a prospect
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Generation started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TriggerResponse"
+
+  /runs:
+    get:
+      operationId: listRuns
+      tags: [runs]
+      summary: List newsletter runs
+      parameters:
+        - name: clientId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+      responses:
+        "200":
+          description: List of runs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Run"
+
+  /runs/{id}:
+    get:
+      operationId: getRun
+      tags: [runs]
+      summary: Get a single run with details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Run details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Run"
+        "404":
+          description: Not found
+
+  /stats:
+    get:
+      operationId: getStats
+      tags: [runs]
+      summary: Get dashboard summary stats
+      responses:
+        "200":
+          description: Stats summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Stats"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    Client:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        industry:
+          type: string
+        active:
+          type: boolean
+        schedule_time:
+          type: string
+        topics:
+          type: array
+          items:
+            type: string
+        instantly_campaign_id:
+          type: string
+        brand_color:
+          type: string
+        logo_url:
+          type: string
+        logo_text:
+          type: string
+        contact_name:
+          type: string
+        website_url:
+          type: string
+        calendly_url:
+          type: string
+        location:
+          type: string
+        headshot_url:
+          type: string
+        created_at:
+          type: string
+      required:
+        - id
+        - name
+
+    Prospect:
+      type: object
+      properties:
+        id:
+          type: string
+        company_name:
+          type: string
+        contact_name:
+          type: string
+        contact_email:
+          type: string
+        industry:
+          type: string
+        status:
+          type: string
+          enum: [pending, queued, generating, ready, sent]
+        subject_line:
+          type: string
+        html_preview:
+          type: string
+        brand_color:
+          type: string
+        logo_url:
+          type: string
+        website_url:
+          type: string
+        booking_link:
+          type: string
+        description:
+          type: string
+        created_at:
+          type: string
+      required:
+        - id
+        - company_name
+        - status
+
+    Run:
+      type: object
+      properties:
+        id:
+          type: string
+        client_id:
+          type: string
+        status:
+          type: string
+          enum: [running, success, failed]
+        subject_line:
+          type: string
+        html_preview:
+          type: string
+        error_message:
+          type: string
+        articles_used:
+          type: array
+          items:
+            type: object
+            properties:
+              title:
+                type: string
+              url:
+                type: string
+              score:
+                type: number
+        created_at:
+          type: string
+        completed_at:
+          type: string
+        client:
+          $ref: "#/components/schemas/Client"
+      required:
+        - id
+        - client_id
+        - status
+
+    TriggerResponse:
+      type: object
+      properties:
+        status:
+          type: string
+        client_id:
+          type: string
+        prospect_id:
+          type: string
+      required:
+        - status
+
+    Stats:
+      type: object
+      properties:
+        totalClients:
+          type: integer
+        activeClients:
+          type: integer
+        totalProspects:
+          type: integer
+        sentProspects:
+          type: integer
+        totalRuns:
+          type: integer
+        successfulRuns:
+          type: integer
+        recentRuns:
+          type: array
+          items:
+            $ref: "#/components/schemas/Run"
+      required:
+        - totalClients
+        - activeClients
+        - totalProspects
+        - sentProspects
+        - totalRuns
+        - successfulRuns
+        - recentRuns

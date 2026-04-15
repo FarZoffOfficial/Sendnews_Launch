@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"console.log\\('node works'\\)\")",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(where pnpm:*)",
+      "Bash(where python3:*)",
+      "Bash(where py:*)",
+      "Bash(npm install:*)",
+      "Bash(pnpm --version)",
+      "Bash(pip3 --version)",
+      "Bash(winget search:*)",
+      "Bash(\"/c/Users/ZAN/AppData/Local/Programs/Python/Python311/python.exe\" --version)",
+      "Bash(\"/c/Users/ZAN/AppData/Local/Programs/Python/Python311/python.exe\" -m pip install -r \"C:/Users/ZAN/Desktop/Sendnews_Launch/worker/worker/artifacts/newsletter-worker/requirements.txt\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5000/)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(npx vitest:*)",
+      "Read(//c/Users/ZAN/AppData/Local/Programs/Python/**)",
+      "Bash(ls \"C:/Python\"*)",
+      "Bash(where python:*)",
+      "Bash(py -3 --version)",
+      "Bash(py -3 -m pip install pytest --quiet)",
+      "Bash(py -3 -m pytest tests/ -v --tb=short)"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Landing Page (Express + Vite)",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["tsx", "server/index.ts"],
+      "port": 5000,
+      "cwd": "Sendnewsai-Landing-Page (1)/Sendnewsai-Landing-Page",
+      "env": {
+        "NODE_ENV": "development",
+        "SUPABASE_URL": "https://plarjsivtjnyzjubrwuo.supabase.co",
+        "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBsYXJqc2l2dGpueXpqdWJyd3VvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2NTYzMTQsImV4cCI6MjA5MDIzMjMxNH0.Kor-kSp9RHdD-OD0uuDarr7ij_fOHZokhzsophfgt1w",
+        "RESEND_API_KEY": "re_A3CaHwfK_Dcvd1PggrQ6oNcKq3TXBKvjk",
+        "SITE_URL": "https://sendnews.ai",
+        "DASHBOARD_URL": "https://dashboard.sendnews.ai"
+      }
+    },
+    {
+      "name": "Dashboard (Next.js)",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["next", "dev", "--port", "3000"],
+      "port": 3000,
+      "cwd": "dashboard/dashboard/dashboard"
+    },
+    {
+      "name": "Worker API Server (Express)",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--env-file=.env", "--enable-source-maps", "./dist/index.mjs"],
+      "port": 8080,
+      "cwd": "worker/worker/artifacts/api-server"
+    },
+    {
+      "name": "Newsletter Worker (FastAPI)",
+      "runtimeExecutable": "C:/Users/ZAN/AppData/Local/Programs/Python/Python311/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"],
+      "port": 8000,
+      "cwd": "worker/worker/artifacts/newsletter-worker",
+      "_note": "Requires Python 3.11+ installed locally"
+    }
+  ]
+}

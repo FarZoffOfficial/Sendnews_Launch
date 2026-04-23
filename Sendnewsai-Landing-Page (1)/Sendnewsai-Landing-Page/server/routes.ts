@@ -221,6 +221,18 @@ export async function registerRoutes(
         status: "queued",
       });
 
+      // Immediately trigger newsletter generation in the dashboard
+      const workerUrl = process.env.WORKER_URL;
+      if (workerUrl) {
+        fetch(`${workerUrl}/api/prospect`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prospectId: id }),
+        }).catch((e) => console.error("[intake] Worker trigger failed:", e));
+      } else {
+        console.warn("[intake] WORKER_URL not set — prospect will not auto-generate");
+      }
+
       res.json({ success: true });
     } catch {
       res.status(500).json({ message: "Internal server error" });

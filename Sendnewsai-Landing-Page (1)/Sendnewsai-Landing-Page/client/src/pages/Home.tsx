@@ -183,55 +183,74 @@ const Hero = ({ onCtaClick }: { onCtaClick: () => void }) => {
     },
   };
 
+  const stats = [
+    { value: "5 min", label: "Setup time" },
+    { value: "40%+", label: "Avg open rate" },
+    { value: "Weekly", label: "Delivery" },
+  ];
+
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-gray-50 via-blue-50/30 to-white pt-[72px]">
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-[#0b0f1e] pt-[72px]">
+      {/* Background glow */}
       <FloatingOrb
-        className="top-10 -left-20"
-        color="rgba(37, 99, 235, 0.08)"
-        size={500}
+        className="-top-20 left-1/4"
+        color="rgba(37,99,235,0.18)"
+        size={600}
         delay={0}
         duration={8}
       />
       <FloatingOrb
-        className="top-1/3 right-0"
-        color="rgba(14, 165, 233, 0.07)"
-        size={400}
-        delay={1}
+        className="top-1/2 -right-32"
+        color="rgba(14,165,233,0.12)"
+        size={500}
+        delay={1.5}
         duration={7}
       />
-      <FloatingOrb
-        className="bottom-20 left-1/3"
-        color="rgba(26, 26, 46, 0.05)"
-        size={350}
-        delay={2}
-        duration={9}
-      />
 
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+
+          {/* ── Left: Copy ── */}
+          <motion.div variants={containerVariants} initial="hidden" animate="visible">
+
+            {/* Badge */}
+            <motion.div variants={itemVariants} className="mb-6">
+              <span className="inline-flex items-center gap-2 bg-[#2563eb]/15 border border-[#2563eb]/30 text-[#60a5fa] text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest">
+                <Sparkles className="w-3 h-3" /> AI-Powered · Done For You
+              </span>
+            </motion.div>
+
+            {/* Headline */}
             <motion.h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1a1a2e] leading-[1.1] tracking-tight mb-6"
+              className="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight mb-6"
               variants={itemVariants}
             >
-              Automate Your Client Retention with{" "}
-              <span className="text-[#2563eb]">Branded Newsletters.</span>
+              <span className="text-white">Your Clients Are</span>
+              <br />
+              <span className="text-white">Forgetting You.</span>
+              <br />
+              <span className="text-[#2563eb]">We Fix That.</span>
             </motion.h1>
 
-            <motion.ul className="space-y-3 mb-8" variants={itemVariants}>
+            {/* Subtext */}
+            <motion.p
+              className="text-lg text-gray-400 leading-relaxed mb-8 max-w-lg"
+              variants={itemVariants}
+            >
+              Sendnews builds and sends a branded, AI-curated newsletter to your
+              clients every week. Your logo. Your colors. Your name on it.
+              Zero writing from you.
+            </motion.p>
+
+            {/* Bullet points */}
+            <motion.ul className="space-y-3 mb-10" variants={itemVariants}>
               {[
-                "Increase client touchpoints with zero writing.",
-                "Average 40%+ open rates.",
+                "Set up once — we handle everything after that",
+                "Curated industry news, written in your voice",
+                "Your clients think you wrote every word",
               ].map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-3 text-lg text-gray-700"
-                >
-                  <span className="mt-1 w-5 h-5 rounded-full bg-[#2563eb]/10 flex items-center justify-center shrink-0">
+                <li key={point} className="flex items-center gap-3 text-gray-300">
+                  <span className="w-5 h-5 rounded-full bg-[#2563eb]/20 border border-[#2563eb]/40 flex items-center justify-center shrink-0">
                     <Check className="w-3 h-3 text-[#2563eb]" />
                   </span>
                   {point}
@@ -239,122 +258,139 @@ const Hero = ({ onCtaClick }: { onCtaClick: () => void }) => {
               ))}
             </motion.ul>
 
-            <motion.div
-              className="flex flex-col sm:flex-row gap-3"
-              variants={itemVariants}
-            >
+            {/* CTAs */}
+            <motion.div className="flex flex-col sm:flex-row gap-3 mb-8" variants={itemVariants}>
+              <Button
+                onClick={onCtaClick}
+                size="lg"
+                className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white px-8 py-4 text-base font-semibold rounded-full shadow-lg shadow-blue-900/40 hover:shadow-blue-800/50 transition-all duration-300 group border-0"
+                data-testid="button-cta-hero"
+              >
+                Get Your Free Sample Newsletter
+                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
+              </Button>
               <a
                 href="https://calendly.com/admin-sendnews/30min"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#1a1a2e] hover:bg-[#16213e] text-white px-7 py-4 text-base font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group"
+                className="inline-flex items-center justify-center gap-2 border border-white/20 text-white/80 hover:bg-white/8 px-7 py-4 text-base font-semibold rounded-full transition-all duration-300"
                 data-testid="button-book-call"
               >
-                Book a 15-Min Strategy Call
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                Book a Strategy Call
               </a>
-              <Button
-                onClick={onCtaClick}
-                variant="outline"
-                size="lg"
-                className="border-2 border-[#1a1a2e] text-[#1a1a2e] hover:bg-[#1a1a2e] hover:text-white px-7 py-4 text-base font-semibold rounded-full transition-all duration-300"
-                data-testid="button-cta-hero"
-              >
-                Get your example newsletter
-              </Button>
             </motion.div>
 
-            <motion.p
-              className="mt-4 text-sm text-gray-500"
-              variants={itemVariants}
-            >
-              See your own branded newsletter after booking a call.
-            </motion.p>
-
-            <motion.div
-              className="flex flex-col items-start mt-10 gap-2"
-              variants={itemVariants}
-            >
-              <span className="text-sm font-bold text-[#2563eb] uppercase tracking-widest">
-                ↓ Scroll to see plans
-              </span>
-              <motion.div
-                className="flex flex-col items-start gap-0.5"
-                animate={{ y: [0, 10, 0] }}
-                transition={{
-                  duration: 1.1,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
-                <ChevronDown
-                  className="w-7 h-7 text-[#2563eb]"
-                  strokeWidth={2.5}
-                />
-                <ChevronDown
-                  className="w-7 h-7 text-[#2563eb]/40 -mt-4"
-                  strokeWidth={2.5}
-                />
-              </motion.div>
+            {/* Stats row */}
+            <motion.div className="flex items-center gap-8 pt-6 border-t border-white/8" variants={itemVariants}>
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <div className="text-2xl font-bold text-white">{s.value}</div>
+                  <div className="text-xs text-gray-500 mt-0.5">{s.label}</div>
+                </div>
+              ))}
             </motion.div>
           </motion.div>
 
+          {/* ── Right: Results dashboard cards ── */}
           <motion.div
             className="hidden lg:flex items-center justify-center"
-            initial={{ opacity: 0, x: 40 }}
+            initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="relative w-full max-w-sm">
-              <div className="absolute -top-3 -left-3 w-full h-full rounded-2xl bg-[#2563eb]/10" />
-              <div className="relative bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100">
-                <div className="bg-[#1a1a2e] px-4 py-3 flex items-center justify-between">
-                  <span className="text-white/70 text-xs font-medium tracking-wide">
-                    Newsletter Preview
-                  </span>
-                  <div className="flex gap-1">
-                    <div className="w-2 h-2 rounded-full bg-white/20" />
-                    <div className="w-2 h-2 rounded-full bg-white/20" />
-                    <div className="w-2 h-2 rounded-full bg-white/20" />
+            <div className="relative w-full max-w-[380px]">
+
+              {/* Back card — depth effect */}
+              <div className="absolute top-6 left-6 right-0 bottom-0 rounded-2xl bg-[#1e2d45] border border-white/5 shadow-xl" />
+
+              {/* Main card */}
+              <div className="relative bg-[#111827] rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
+
+                {/* Card header */}
+                <div className="flex items-center justify-between px-5 py-4 border-b border-white/8">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50" />
+                    <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Newsletter Sent</span>
                   </div>
+                  <span className="text-xs text-gray-600">This morning</span>
                 </div>
+
                 <div className="p-5">
-                  <div className="bg-[#1a3a5c] rounded-lg p-4 mb-4 text-center">
-                    <div className="text-white/60 text-[9px] tracking-widest uppercase mb-1">
-                      Real Estate · Sendnews.ai
+                  {/* Newsletter identity */}
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="w-10 h-10 rounded-xl bg-[#1a3a5c] flex items-center justify-center text-white font-bold text-sm shrink-0">
+                      ER
                     </div>
-                    <div className="text-white font-bold text-lg leading-tight">
-                      The Property Insider
-                    </div>
-                    <div className="text-white/60 text-[10px] italic mt-0.5">
-                      Your local market, delivered weekly
-                    </div>
-                    <div className="mt-3 inline-block border border-white/30 text-white text-[10px] px-3 py-1 rounded-full">
-                      🌐 examplerealty.com
+                    <div>
+                      <div className="text-white font-semibold text-sm">The Property Insider</div>
+                      <div className="text-gray-500 text-xs">Example Realty Co. · Real Estate</div>
                     </div>
                   </div>
-                  <div className="space-y-2">
-                    <div className="h-2.5 bg-gray-100 rounded-full w-full" />
-                    <div className="h-2.5 bg-gray-100 rounded-full w-4/5" />
-                    <div className="h-2.5 bg-gray-100 rounded-full w-full" />
-                    <div className="h-2 bg-gray-50 rounded-full w-3/4 mt-3" />
-                    <div className="h-2 bg-gray-50 rounded-full w-full" />
-                    <div className="h-2 bg-gray-50 rounded-full w-5/6" />
+
+                  {/* Metrics */}
+                  <div className="space-y-4 mb-5">
+                    <div>
+                      <div className="flex justify-between items-center mb-1.5">
+                        <span className="text-xs text-gray-500">Open Rate</span>
+                        <span className="text-sm font-bold text-white">44%</span>
+                      </div>
+                      <div className="h-1.5 bg-white/8 rounded-full overflow-hidden">
+                        <motion.div
+                          className="h-full bg-gradient-to-r from-[#2563eb] to-[#0ea5e9] rounded-full"
+                          initial={{ width: 0 }}
+                          animate={{ width: "44%" }}
+                          transition={{ duration: 1.2, delay: 1, ease: "easeOut" }}
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <div className="flex justify-between items-center mb-1.5">
+                        <span className="text-xs text-gray-500">Click Rate</span>
+                        <span className="text-sm font-bold text-white">12%</span>
+                      </div>
+                      <div className="h-1.5 bg-white/8 rounded-full overflow-hidden">
+                        <motion.div
+                          className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full"
+                          initial={{ width: 0 }}
+                          animate={{ width: "12%" }}
+                          transition={{ duration: 1.2, delay: 1.2, ease: "easeOut" }}
+                        />
+                      </div>
+                    </div>
                   </div>
-                  <button
-                    onClick={onCtaClick}
-                    className="mt-5 w-full bg-[#1a3a5c] text-white text-sm font-semibold py-2.5 rounded-lg hover:bg-[#162f4f] transition-colors"
-                  >
-                    View Sample →
-                  </button>
+
+                  {/* Delivery count */}
+                  <div className="flex items-center justify-between bg-white/4 rounded-xl px-4 py-3 mb-5">
+                    <div>
+                      <div className="text-xs text-gray-500 mb-0.5">Delivered to</div>
+                      <div className="text-white font-bold">412 clients</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-xs text-gray-500 mb-0.5">Next issue</div>
+                      <div className="text-white font-bold">In 6 days</div>
+                    </div>
+                  </div>
+
+                  {/* Footer notification */}
+                  <div className="flex items-center gap-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-3">
+                    <div className="w-7 h-7 rounded-lg bg-emerald-500/20 flex items-center justify-center shrink-0">
+                      <Send className="w-3.5 h-3.5 text-emerald-400" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-semibold text-emerald-400">Fully automated</div>
+                      <div className="text-xs text-gray-500">No action needed from you</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </motion.div>
+
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent pointer-events-none" />
+      {/* Bottom fade into next section */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white/5 to-transparent pointer-events-none" />
     </section>
   );
 };

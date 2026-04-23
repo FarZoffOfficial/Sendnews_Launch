@@ -190,18 +190,18 @@ const Hero = ({ onCtaClick }: { onCtaClick: () => void }) => {
   ];
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-[#0b0f1e] pt-[72px]">
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-white pt-[72px]">
       {/* Background glow */}
       <FloatingOrb
         className="-top-20 left-1/4"
-        color="rgba(37,99,235,0.18)"
+        color="rgba(37,99,235,0.07)"
         size={600}
         delay={0}
         duration={8}
       />
       <FloatingOrb
         className="top-1/2 -right-32"
-        color="rgba(14,165,233,0.12)"
+        color="rgba(14,165,233,0.06)"
         size={500}
         delay={1.5}
         duration={7}
@@ -215,7 +215,7 @@ const Hero = ({ onCtaClick }: { onCtaClick: () => void }) => {
 
             {/* Badge */}
             <motion.div variants={itemVariants} className="mb-6">
-              <span className="inline-flex items-center gap-2 bg-[#2563eb]/15 border border-[#2563eb]/30 text-[#60a5fa] text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest">
+              <span className="inline-flex items-center gap-2 bg-[#2563eb]/10 border border-[#2563eb]/20 text-[#2563eb] text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest">
                 <Sparkles className="w-3 h-3" /> AI-Powered · Done For You
               </span>
             </motion.div>
@@ -225,16 +225,16 @@ const Hero = ({ onCtaClick }: { onCtaClick: () => void }) => {
               className="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight mb-6"
               variants={itemVariants}
             >
-              <span className="text-white">Your Clients Are</span>
+              <span className="text-[#1a1a2e]">Your Clients Are</span>
               <br />
-              <span className="text-white">Forgetting You.</span>
+              <span className="text-[#1a1a2e]">Forgetting You.</span>
               <br />
               <span className="text-[#2563eb]">We Fix That.</span>
             </motion.h1>
 
             {/* Subtext */}
             <motion.p
-              className="text-lg text-gray-400 leading-relaxed mb-8 max-w-lg"
+              className="text-lg text-gray-600 leading-relaxed mb-8 max-w-lg"
               variants={itemVariants}
             >
               Sendnews builds and sends a branded, AI-curated newsletter to your
@@ -249,7 +249,7 @@ const Hero = ({ onCtaClick }: { onCtaClick: () => void }) => {
                 "Curated industry news, written in your voice",
                 "Your clients think you wrote every word",
               ].map((point) => (
-                <li key={point} className="flex items-center gap-3 text-gray-300">
+                <li key={point} className="flex items-center gap-3 text-gray-700">
                   <span className="w-5 h-5 rounded-full bg-[#2563eb]/20 border border-[#2563eb]/40 flex items-center justify-center shrink-0">
                     <Check className="w-3 h-3 text-[#2563eb]" />
                   </span>
@@ -273,7 +273,7 @@ const Hero = ({ onCtaClick }: { onCtaClick: () => void }) => {
                 href="https://calendly.com/admin-sendnews/30min"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 border border-white/20 text-white/80 hover:bg-white/8 px-7 py-4 text-base font-semibold rounded-full transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 border border-gray-300 text-gray-700 hover:bg-gray-50 px-7 py-4 text-base font-semibold rounded-full transition-all duration-300"
                 data-testid="button-book-call"
               >
                 Book a Strategy Call
@@ -281,10 +281,10 @@ const Hero = ({ onCtaClick }: { onCtaClick: () => void }) => {
             </motion.div>
 
             {/* Stats row */}
-            <motion.div className="flex items-center gap-8 pt-6 border-t border-white/8" variants={itemVariants}>
+            <motion.div className="flex items-center gap-8 pt-6 border-t border-gray-200" variants={itemVariants}>
               {stats.map((s) => (
                 <div key={s.label}>
-                  <div className="text-2xl font-bold text-white">{s.value}</div>
+                  <div className="text-2xl font-bold text-[#1a1a2e]">{s.value}</div>
                   <div className="text-xs text-gray-500 mt-0.5">{s.label}</div>
                 </div>
               ))}
